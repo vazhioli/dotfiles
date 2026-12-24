@@ -73,6 +73,7 @@ ffmpegthumbnailer
 ffmpegthumbs
 filelight
 firefox
+fprintd
 fsarchiver
 fwupd
 git

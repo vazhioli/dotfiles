@@ -1,5 +1,7 @@
 google-chrome
 inputactions-kwin
+libfprint-2-tod1-goodix-v2
+libfprint-tod
 visual-studio-code-bin
 voxtype-bin
 voxtype-tray
