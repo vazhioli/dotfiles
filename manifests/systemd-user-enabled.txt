@@ -1,5 +1,6 @@
 omarchy-shortcuts.service   enabled enabled
 vicinae.service             enabled enabled
+voxtype-tray.service        enabled enabled
 voxtype.service             enabled enabled
 wireplumber.service         enabled enabled
 xdg-user-dirs.service       enabled enabled

@@ -21,7 +21,7 @@ systemctl --user list-unit-files --state=enabled --no-legend --no-pager > "$REPO
 
 echo "[dotfiles-backup] 2/4 Syncing mutable KDE & DBeaver rc files (sanitized)..."
 KDE_RC_FILES=(
-  kdeglobals kwinrc plasmarc plasmashellrc plasma-org.kde.plasma.desktop-appletsrc
+  kdeglobals kwinrc kwinrulesrc plasmarc plasmashellrc plasma-org.kde.plasma.desktop-appletsrc
   kglobalshortcutsrc krunnerrc kscreenlockerrc kcminputrc breezerc konsolerc
   dolphinrc katerc kwriterc gwenviewrc spectaclerc kcmfonts
   gtk-3.0/settings.ini gtk-4.0/settings.ini haruna/haruna.conf

@@ -1,0 +1,25 @@
+[General]
+Order=e0282424-2ee9-4fda-a854-b28bd61867a8
+
+[e0282424-2ee9-4fda-a854-b28bd61867a8]
+Description=Voxtype Midnight Glass Recording Pill
+above=true
+aboverule=2
+acceptfocus=false
+acceptfocusrule=2
+decorationpolicy=none
+decorationpolicyrule=2
+desktops=\\0
+desktopsrule=2
+position=853,40
+positionrule=2
+skippager=true
+skippagerrule=2
+skipswitcher=true
+skipswitcherrule=2
+skiptaskbar=true
+skiptaskbarrule=2
+title=Voxtype Recording Indicator
+titlematch=1
+wmclass=voxtype-midnight-tray
+wmclassmatch=2

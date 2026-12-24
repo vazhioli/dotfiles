@@ -1,13 +1,13 @@
 [Unit]
-Description=Voxtype System Tray Icon and Settings GUI
+Description=Midnight Glass Voxtype System Tray & Floating Recording Pill
 PartOf=graphical-session.target
 After=graphical-session.target voxtype.service
 
 [Service]
 Type=simple
-ExecStart=/usr/bin/voxtype-tray
+ExecStart=/home/pradeep/.local/bin/voxtype-midnight-tray
 Restart=on-failure
-RestartSec=3
+RestartSec=2
 
 [Install]
 WantedBy=graphical-session.target
