@@ -1,0 +1,52 @@
+{
+  "$schema": "https://vicinae.com/schemas/config.json",
+  "telemetry": {
+    "system_info": false
+  },
+  "tray": {
+    "enabled": false
+  },
+  "pop_to_root_on_close": true,
+  "escape_key_behavior": "navigate_back",
+  "font": {
+    "normal": {
+      "family": "Inter",
+      "size": 10.5
+    }
+  },
+  "theme": {
+    "dark": {
+      "name": "midnight-glass-mocha",
+      "icon_theme": "Papirus-Dark"
+    },
+    "light": {
+      "name": "catppuccin-latte",
+      "icon_theme": "Papirus"
+    }
+  },
+  "launcher_window": {
+    "opacity": 0.88,
+    "material": "blur",
+    "rounding": 14,
+    "client_side_decorations": {
+      "enabled": true,
+      "border_width": 1,
+      "shadow_size": 14
+    },
+    "size": {
+      "width": 760,
+      "height": 470
+    },
+    "layer_shell": {
+      "enabled": true,
+      "keyboard_interactivity": "exclusive",
+      "layer": "top"
+    }
+  },
+  "favorites": [
+    "clipboard:history"
+  ],
+  "fallbacks": [
+    "files:search"
+  ]
+}

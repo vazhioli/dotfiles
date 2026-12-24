@@ -1,0 +1,44 @@
+[General]
+Days Meta Infos=30
+PinnedDocuments=
+Save Meta Infos=true
+Show Full Path in Title=false
+Show Menu Bar=true
+Show Status Bar=true
+Show Tab Bar=true
+Show Url Nav Bar=true
+
+[KTextEditor Renderer]
+Animate Bracket Matching=true
+Auto Color Theme Selection=false
+Color Theme=Midnight Glass Mocha
+Line Height Multiplier=1.15
+Text Font=JetBrainsMono Nerd Font,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+
+[KTextEditor View]
+Dynamic Word Wrap=true
+Icon Bar=true
+Line Numbers=true
+Scroll Bar Mini Map=true
+Scroll Bar Mini Map All=true
+Scroll Past End=true
+Show Indentation Lines=true
+Word Wrap=false
+
+[MainWindow]
+1477x923 screen: Height=855
+1477x923 screen: Width=738
+
+[UiSettings]
+ColorScheme=MidnightGlassMocha
+
+[filetree]
+editShade=69,71,90
+listMode=false
+middleClickToClose=false
+shadingEnabled=true
+showCloseButton=false
+showFullPathOnRoots=false
+showToolbar=true
+sortRole=0
+viewShade=49,50,68

@@ -1,0 +1,7 @@
+[Libinput][1739][52828][SYNA8020:00 06CB:CE5C Touchpad]
+NaturalScroll=true
+ScrollFactor=0.1
+
+[Mouse]
+cursorSize=24
+cursorTheme=catppuccin-mocha-lavender-cursors

@@ -1,0 +1,13 @@
+[Unit]
+Description=Vicinae Launcher Daemon
+PartOf=graphical-session.target
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=/home/pradeep/.local/bin/vicinae server
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

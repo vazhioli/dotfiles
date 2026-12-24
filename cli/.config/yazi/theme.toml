@@ -1,0 +1,58 @@
+# Midnight Glass (Catppuccin Mocha) theme for Yazi
+[mgr]
+cwd = { fg = "#94e2d5" }
+hovered = { reversed = true }
+preview_hovered = { underline = true }
+find_keyword = { fg = "#f9e2af", bold = true, italic = true, underline = true }
+find_position = { fg = "#f5c2e7", bg = "reset", bold = true, italic = true }
+marker_copied = { fg = "#a6e3a1", bg = "#a6e3a1" }
+marker_cut = { fg = "#f38ba8", bg = "#f38ba8" }
+marker_marked = { fg = "#94e2d5", bg = "#94e2d5" }
+marker_selected = { fg = "#b4befe", bg = "#b4befe" }
+border_symbol = "│"
+border_style = { fg = "#45475a" }
+
+[tabs]
+active = { fg = "#1e1e2e", bg = "#b4befe", bold = true }
+inactive = { fg = "#b4befe", bg = "#313244" }
+
+[mode]
+normal_main = { fg = "#1e1e2e", bg = "#b4befe", bold = true }
+normal_alt = { fg = "#b4befe", bg = "#313244" }
+select_main = { fg = "#1e1e2e", bg = "#a6e3a1", bold = true }
+select_alt = { fg = "#a6e3a1", bg = "#313244" }
+unset_main = { fg = "#1e1e2e", bg = "#f2cdcd", bold = true }
+unset_alt = { fg = "#f2cdcd", bg = "#313244" }
+
+[status]
+perm_type = { fg = "#89b4fa" }
+perm_read = { fg = "#f9e2af" }
+perm_write = { fg = "#f38ba8" }
+perm_exec = { fg = "#a6e3a1" }
+perm_sep = { fg = "#7f849c" }
+progress_label = { fg = "#cdd6f4", bold = true }
+progress_normal = { fg = "#b4befe", bg = "#45475a" }
+progress_error = { fg = "#f38ba8", bg = "#45475a" }
+
+[input]
+border = { fg = "#b4befe" }
+title = {}
+value = {}
+selected = { reversed = true }
+
+[which]
+mask = { bg = "#313244" }
+cand = { fg = "#94e2d5" }
+rest = { fg = "#9399b2" }
+desc = { fg = "#f5c2e7" }
+separator_style = { fg = "#585b70" }
+
+[filetype]
+rules = [
+  { mime = "image/*", fg = "#94e2d5" },
+  { mime = "{audio,video}/*", fg = "#f9e2af" },
+  { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#f5c2e7" },
+  { mime = "application/{pdf,doc,rtf}", fg = "#a6e3a1" },
+  { url = "*", fg = "#cdd6f4" },
+  { url = "*/", fg = "#b4befe" },
+]

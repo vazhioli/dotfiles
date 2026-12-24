@@ -1,0 +1,31 @@
+[DetailsMode]
+ExpandableFolders=true
+IconSize=22
+PreviewSize=22
+
+[General]
+BrowseThroughArchives=true
+RememberOpenedTabs=true
+ShowFullPath=false
+ShowFullPathInTitlebar=false
+ShowSpaceInfo=true
+ShowStatusBar=FullWidth
+ShowToolTips=false
+ShowZoomSlider=true
+Version=202
+ViewPropsTimestamp=2026,12,24,0,22,58.726
+
+[IconsMode]
+IconSize=48
+MaximumTextLines=2
+PreviewSize=64
+
+[KFileDialog Settings]
+Places Icons Auto-resize=false
+Places Icons Static Size=22
+
+[MainWindow]
+MenuBar=Disabled
+
+[PreviewSettings]
+Plugins=appimagethumbnail,audiothumbnail,blenderthumbnail,comicbookthumbnail,cursorthumbnail,djvuthumbnail,ebookthumbnail,exrthumbnail,directorythumbnail,fontthumbnail,imagethumbnail,jpegthumbnail,kraorathumbnail,windowsexethumbnail,windowsimagethumbnail,mobithumbnail,opendocumentthumbnail,gsthumbnail,rawthumbnail,svgthumbnail,ffmpegthumbs

@@ -1,0 +1,11 @@
+aaron-bond.better-comments
+anthropic.claude-code
+bjarne.hackerman-omarchy
+bradlc.vscode-tailwindcss
+catppuccin.catppuccin-vsc
+davidanson.vscode-markdownlint
+eamodio.gitlens
+enkia.tokyo-night
+farigab.noctokai-theme
+github.github-vscode-theme
+pkief.material-icon-theme

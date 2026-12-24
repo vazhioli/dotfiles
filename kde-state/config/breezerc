@@ -1,0 +1,16 @@
+[Common]
+OutlineIntensity=OutlineMedium
+ShadowColor=11,11,18
+ShadowSize=ShadowLarge
+ShadowStrength=150
+
+[Style]
+MenuOpacity=88
+TabBarDrawCenteredTabs=true
+
+[Windeco]
+ButtonSize=ButtonSmall
+DrawBackgroundGradient=false
+DrawBorderOnMaximizedWindows=false
+DrawSizeGrip=false
+TitleAlignment=AlignCenterFullWidth

@@ -1,0 +1,4 @@
+[General]
+ActivityAware=true
+FreeFloating=true
+RetainPriorSearch=false

@@ -1,0 +1,8 @@
+[Unit]
+Description=Weekly CachyOS KDE Setup & Dotfiles Backup
+
+[Service]
+Type=oneshot
+ExecStart=/home/pradeep/.local/bin/backup-cachyos-setup
+Nice=10
+IOSchedulingClass=idle

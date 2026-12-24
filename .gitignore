@@ -1,1 +1,18 @@
+# Local secrets, tokens, work configs, and private keys — NEVER commit!
+zsh/.config/zsh/local.zsh
 zsh/.config/zsh/work.zsh
+**/*.local
+**/*.local.zsh
+**/*.secret*
+**/*_key
+**/*.pem
+**/.env
+**/.env.*
+
+# OS / editor / cache noise
+.DS_Store
+*.swp
+*.swo
+*~
+*.bak
+.stage-*

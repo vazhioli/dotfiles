@@ -1,0 +1,9 @@
+[Daemon]
+Timeout=10
+
+[Greeter]
+WallpaperPlugin=org.kde.image
+
+[Greeter][Wallpaper][org.kde.image][General]
+FillMode=2
+Image=file:///home/pradeep/Pictures/Wallpapers/MidnightGlass/MidnightSilkGlass.jpg

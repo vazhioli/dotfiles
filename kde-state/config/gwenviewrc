@@ -1,0 +1,16 @@
+[General]
+LastUsedVersion=210800
+ViewBackgroundValue=24
+
+[ImageView]
+AlphaBackgroundColor=#181825
+AlphaBackgroundMode=AlphaBackgroundSolid
+
+[$e]=$HOME/Backup/Home/docker-data.png
+Name1[$e]=docker-data.png
+
+[SideBar]
+InformationSplitterSizes=0,0
+
+[ThumbnailView]
+ThumbnailSize=144

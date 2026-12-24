@@ -1,0 +1,13 @@
+[Unit]
+Description=Omarchy Global Shortcuts Daemon for KDE Plasma 6
+PartOf=graphical-session.target
+After=graphical-session.target plasma-kwin_wayland.service vicinae.service
+
+[Service]
+Type=simple
+ExecStart=/usr/bin/python3 /home/pradeep/.local/bin/omarchy-shortcut-daemon
+Restart=on-failure
+RestartSec=2
+
+[Install]
+WantedBy=graphical-session.target

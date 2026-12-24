@@ -1,0 +1,36 @@
+# InputActions configuration — Midnight Glass (CachyOS KDE Plasma 6.8)
+# 3-finger swipe UP    -> Open KWin Overview (only when closed)
+# 3-finger swipe DOWN  -> Close KWin Overview (only when open)
+# 3-finger swipe L/R   -> Native KWin workspace switching
+# 3-finger pinch IN    -> Peek at Desktop
+# 4-finger tap         -> Toggle Vicinae Launcher
+
+touchpad:
+  gestures:
+    - type: swipe
+      fingers: 3
+      direction: up
+      conditions: $plasma_overview_active == false
+      actions:
+        - on: begin
+          plasma_shortcut: kwin,Overview
+
+    - type: swipe
+      fingers: 3
+      direction: down
+      conditions: $plasma_overview_active == true
+      actions:
+        - on: begin
+          plasma_shortcut: kwin,Overview
+
+    - type: pinch
+      fingers: 3
+      direction: in
+      actions:
+        - on: begin
+          plasma_shortcut: kwin,Show Desktop
+
+    - type: tap
+      fingers: 4
+      actions:
+        - command: /home/pradeep/.local/bin/vicinae toggle

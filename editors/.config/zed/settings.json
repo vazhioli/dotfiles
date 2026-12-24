@@ -1,0 +1,32 @@
+{
+  "theme": "Midnight Glass Mocha",
+  "ui_font_family": "Inter",
+  "ui_font_size": 14,
+  "buffer_font_family": "JetBrainsMono Nerd Font",
+  "buffer_font_size": 14,
+  "buffer_line_height": "comfortable",
+  "terminal": {
+    "font_family": "JetBrainsMono Nerd Font",
+    "font_size": 13,
+    "blinking": "on"
+  },
+  "cursor_blink": true,
+  "relative_line_numbers": false,
+  "indent_guides": {
+    "enabled": true,
+    "coloring": "indent_aware"
+  },
+  "tab_bar": {
+    "show": true,
+    "show_nav_history_buttons": false
+  },
+  "toolbar": {
+    "breadcrumbs": true,
+    "quick_actions": false
+  },
+  "scrollbar": {
+    "show": "auto"
+  },
+  "soft_wrap": "none",
+  "format_on_save": "on"
+}

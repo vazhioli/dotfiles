@@ -1,0 +1,33 @@
+[core]
+  pager = delta
+
+[interactive]
+  diffFilter = delta --color-only
+
+[delta]
+  navigate = true
+  side-by-side = true
+  line-numbers = true
+  dark = true
+  syntax-theme = Catppuccin Mocha
+  blame-palette = "#1e1e2e #181825 #11111b #313244 #45475a"
+  commit-decoration-style = "#6c7086" bold box ul
+  file-decoration-style = "#b4befe" ul
+  file-style = "#b4befe" bold
+  hunk-header-decoration-style = "#45475a" box
+  hunk-header-file-style = "#cba6f7"
+  hunk-header-line-number-style = "#b4befe"
+  hunk-header-style = file line-number syntax
+  line-numbers-left-style = "#6c7086"
+  line-numbers-right-style = "#6c7086"
+  line-numbers-minus-style = "#f38ba8"
+  line-numbers-plus-style = "#a6e3a1"
+  line-numbers-zero-style = "#6c7086"
+  minus-emph-style = syntax "#53394c"
+  minus-style = syntax "#35293b"
+  plus-emph-style = syntax "#3b504c"
+  plus-style = syntax "#293938"
+  zero-style = syntax
+
+[init]
+  defaultBranch = main

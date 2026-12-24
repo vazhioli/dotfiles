@@ -1,0 +1,19 @@
+[KTextEditor Renderer]
+Animate Bracket Matching=true
+Auto Color Theme Selection=false
+Color Theme=Midnight Glass Mocha
+Line Height Multiplier=1.15
+Text Font=JetBrainsMono Nerd Font,11,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+
+[KTextEditor View]
+Dynamic Word Wrap=true
+Icon Bar=true
+Line Numbers=true
+Scroll Bar Mini Map=true
+Scroll Bar Mini Map All=true
+Scroll Past End=true
+Show Indentation Lines=true
+Word Wrap=false
+
+[UiSettings]
+ColorScheme=MidnightGlassMocha
