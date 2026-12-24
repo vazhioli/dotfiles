@@ -1,0 +1,314 @@
+#!/usr/bin/env python3
+"""
+Midnight Glass Voxtype Tray + Animated Floating Recording Pill OSD (PyQt6 · KDE Plasma 6 Wayland)
+- Crisp symbolic microphone SVG icon in top-bar system tray matching Midnight Glass Mocha
+- Left-click tray icon toggles recording (`voxtype record toggle`)
+- Non-focus-stealing frosted Midnight Glass floating pill appears on screen when recording/transcribing
+"""
+import math
+import os
+import signal
+import subprocess
+import sys
+import time
+
+from PyQt6.QtCore import (
+    QByteArray,
+    QFileSystemWatcher,
+    QPointF,
+    QRectF,
+    Qt,
+    QTimer,
+)
+from PyQt6.QtGui import QColor, QFont, QIcon, QPainter, QPainterPath, QPen, QPixmap
+from PyQt6.QtSvg import QSvgRenderer
+from PyQt6.QtWidgets import QApplication, QMenu, QSystemTrayIcon, QWidget
+
+RUNTIME_DIR = os.environ.get("XDG_RUNTIME_DIR", f"/run/user/{os.getuid()}")
+STATE_DIR = os.path.join(RUNTIME_DIR, "voxtype")
+STATE_FILE = os.path.join(STATE_DIR, "state")
+
+# Catppuccin Mocha Midnight Glass Palette
+C_BASE = QColor("#1e1e2e")
+C_MANTLE = QColor("#181825")
+C_TEXT = QColor("#cdd6f4")
+C_SUBTEXT = QColor("#a6adc8")
+C_OVERLAY0 = QColor("#6c7086")
+C_SURFACE1 = QColor("#45475a")
+C_LAVENDER = QColor("#b4befe")
+C_MAUVE = QColor("#cba6f7")
+C_ROSE = QColor("#f38ba8")
+
+
+def render_svg_icon(svg: str, size: int = 64) -> QIcon:
+    renderer = QSvgRenderer(QByteArray(svg.encode("utf-8")))
+    pm = QPixmap(size, size)
+    pm.fill(Qt.GlobalColor.transparent)
+    painter = QPainter(pm)
+    painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+    renderer.render(painter)
+    painter.end()
+    return QIcon(pm)
+
+
+def make_mic_icon(state: str) -> QIcon:
+    """Minimalist crisp symbolic microphone SVG tailored for KDE Plasma 6 top bar."""
+    if state == "recording":
+        stroke = "#f38ba8"
+        fill = "#f38ba8"
+        badge = '<circle cx="19" cy="5.5" r="3.2" fill="#f38ba8"/>'
+    elif state == "transcribing":
+        stroke = "#b4befe"
+        fill = "#b4befe"
+        badge = '<circle cx="19" cy="5.5" r="3.0" fill="#cba6f7"/>'
+    elif state == "stopped":
+        stroke = "#6c7086"
+        fill = "none"
+        badge = '<line x1="4" y1="4" x2="20" y2="20" stroke="#f38ba8" stroke-width="2" stroke-linecap="round"/>'
+    else:  # idle
+        stroke = "#cdd6f4"
+        fill = "none"
+        badge = ""
+
+    svg = f"""<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="24" height="24">
+      <rect x="9" y="2.8" width="6" height="11" rx="3" fill="{fill}" stroke="{stroke}" stroke-width="1.9"/>
+      <path d="M5.5 11.2a6.5 6.5 0 0 0 13 0" fill="none" stroke="{stroke}" stroke-width="1.9" stroke-linecap="round"/>
+      <line x1="12" y1="17.7" x2="12" y2="21.2" stroke="{stroke}" stroke-width="1.9" stroke-linecap="round"/>
+      <line x1="8.8" y1="21.2" x2="15.2" y2="21.2" stroke="{stroke}" stroke-width="1.9" stroke-linecap="round"/>
+      {badge}
+    </svg>"""
+    return render_svg_icon(svg)
+
+
+class RecordingPill(QWidget):
+    """Sleek Omarchy-inspired Midnight Glass floating indicator pill."""
+
+    def __init__(self):
+        super().__init__(
+            None,
+            Qt.WindowType.FramelessWindowHint
+            | Qt.WindowType.WindowStaysOnTopHint
+            | Qt.WindowType.Tool
+            | Qt.WindowType.WindowDoesNotAcceptFocus,
+        )
+        self.setObjectName("voxtype-midnight-osd")
+        self.setWindowTitle("Voxtype Recording Indicator")
+        self.setAttribute(Qt.WidgetAttribute.WA_TranslucentBackground, True)
+        self.setAttribute(Qt.WidgetAttribute.WA_ShowWithoutActivating, True)
+        self.setAttribute(Qt.WidgetAttribute.WA_TransparentForMouseEvents, True)
+
+        self.setFixedSize(214, 40)
+        self._state = "idle"
+        self._phase = 0.0
+        self._start_ts = time.monotonic()
+
+        self._anim = QTimer(self)
+        self._anim.setInterval(33)  # ~30fps silky waveform animation only while visible
+        self._anim.timeout.connect(self._tick)
+
+    def set_state(self, state: str):
+        self._state = state
+        if state in ("recording", "transcribing"):
+            if state == "recording" and not self.isVisible():
+                self._start_ts = time.monotonic()
+            screen = QApplication.primaryScreen()
+            if screen:
+                geo = screen.geometry()
+                self.move(geo.x() + (geo.width() - self.width()) // 2, geo.y() + 40)
+            if not self.isVisible():
+                self.show()
+            if not self._anim.isActive():
+                self._anim.start()
+            self.update()
+        else:
+            self._anim.stop()
+            if self.isVisible():
+                self.hide()
+
+    def _tick(self):
+        self._phase += 0.22
+        self.update()
+
+    def paintEvent(self, _event):
+        p = QPainter(self)
+        p.setRenderHint(QPainter.RenderHint.Antialiasing)
+
+        rect = QRectF(1.5, 1.5, self.width() - 3.0, self.height() - 3.0)
+        radius = rect.height() / 2.0
+        path = QPainterPath()
+        path.addRoundedRect(rect, radius, radius)
+
+        # Frosted Midnight Glass capsule background
+        bg = QColor(C_BASE)
+        bg.setAlpha(232)
+        p.fillPath(path, bg)
+
+        # Subtle glowing accent border
+        accent = C_ROSE if self._state == "recording" else C_LAVENDER
+        border = QColor(accent)
+        border.setAlpha(155)
+        p.setPen(QPen(border, 1.3))
+        p.drawPath(path)
+
+        cy = self.height() / 2.0
+
+        # Pulsing status dot on the left
+        pulse = 0.55 + 0.45 * math.sin(self._phase * 1.4)
+        halo = QColor(accent)
+        halo.setAlpha(int(85 * pulse))
+        p.setPen(Qt.PenStyle.NoPen)
+        p.setBrush(halo)
+        p.drawEllipse(QPointF(21.0, cy), 8.2, 8.2)
+
+        p.setBrush(accent)
+        p.drawEllipse(QPointF(21.0, cy), 4.4, 4.4)
+
+        # Animated 5-bar waveform
+        bar_x0 = 37.0
+        bar_w = 2.8
+        bar_gap = 5.4
+        for i in range(5):
+            if self._state == "recording":
+                h = 5.0 + 11.0 * abs(math.sin(self._phase * 1.35 + i * 0.85))
+            else:
+                h = 4.0 + 7.0 * (0.5 + 0.5 * math.sin(self._phase * 1.8 - i * 0.7))
+            bar_color = QColor(accent if i % 2 == 0 else C_MAUVE)
+            bar_color.setAlpha(220)
+            p.setBrush(bar_color)
+            p.drawRoundedRect(
+                QRectF(bar_x0 + i * bar_gap, cy - h / 2.0, bar_w, h), 1.4, 1.4
+            )
+
+        # Crisp Inter status label
+        font = QFont("Inter", 9)
+        font.setWeight(QFont.Weight.Medium)
+        p.setFont(font)
+        p.setPen(C_TEXT)
+        if self._state == "recording":
+            elapsed = int(time.monotonic() - self._start_ts)
+            label = f"Listening  {elapsed // 60}:{elapsed % 60:02d}"
+        else:
+            label = "Transcribing..."
+        p.drawText(
+            QRectF(72.0, 0.0, self.width() - 84.0, float(self.height())),
+            Qt.AlignmentFlag.AlignVCenter | Qt.AlignmentFlag.AlignLeft,
+            label,
+        )
+        p.end()
+
+
+class VoxtypeMidnightTray(QSystemTrayIcon):
+    def __init__(self, app: QApplication, preview_state: str | None = None):
+        super().__init__(make_mic_icon("idle"), app)
+        self.app = app
+        self.pill = RecordingPill()
+        self._current_state = ""
+        self._preview_state = preview_state
+
+        self._menu = QMenu()
+        self._status_act = self._menu.addAction("Voxtype: Idle (Parakeet v3)")
+        self._status_act.setEnabled(False)
+        self._menu.addSeparator()
+
+        act_toggle = self._menu.addAction("Toggle Dictation   (Meta+Shift+D)")
+        act_toggle.triggered.connect(self.toggle_recording)
+
+        act_paste = self._menu.addAction("Paste Last Dictation")
+        act_paste.triggered.connect(lambda: self._run(["/usr/bin/voxtype", "paste-last"]))
+
+        self._menu.addSeparator()
+        act_restart = self._menu.addAction("Restart Voxtype Daemon")
+        act_restart.triggered.connect(
+            lambda: self._run(["systemctl", "--user", "restart", "voxtype.service"])
+        )
+
+        act_quit = self._menu.addAction("Quit Tray")
+        act_quit.triggered.connect(self.app.quit)
+
+        self.setContextMenu(self._menu)
+        self.activated.connect(self._on_activated)
+
+        # Watch state file directly (zero polling overhead) + gentle fallback timer
+        self._watcher = QFileSystemWatcher(self)
+        self._watcher.directoryChanged.connect(self._refresh)
+        self._watcher.fileChanged.connect(self._refresh)
+        self._attach_watcher()
+
+        self._poll = QTimer(self)
+        self._poll.setInterval(250)
+        self._poll.timeout.connect(self._refresh)
+        self._poll.start()
+
+        self.show()
+        self._refresh()
+
+    def _attach_watcher(self):
+        if os.path.isdir(STATE_DIR) and STATE_DIR not in self._watcher.directories():
+            self._watcher.addPath(STATE_DIR)
+        if os.path.isfile(STATE_FILE) and STATE_FILE not in self._watcher.files():
+            self._watcher.addPath(STATE_FILE)
+
+    def _read_state(self) -> str:
+        if self._preview_state:
+            return self._preview_state
+        try:
+            with open(STATE_FILE, "r", encoding="utf-8") as f:
+                s = f.read().strip().lower()
+            return s if s in ("idle", "recording", "transcribing") else "idle"
+        except OSError:
+            return "stopped"
+
+    def _refresh(self):
+        self._attach_watcher()
+        st = self._read_state()
+        if st == self._current_state:
+            return
+        self._current_state = st
+        self.setIcon(make_mic_icon(st))
+        labels = {
+            "idle": "Voxtype: Ready (Parakeet v3) — Left-click or Meta+Shift+D",
+            "recording": "Voxtype: Listening... — Click to finish",
+            "transcribing": "Voxtype: Transcribing...",
+            "stopped": "Voxtype: Daemon stopped",
+        }
+        self.setToolTip(labels.get(st, "Voxtype"))
+        self._status_act.setText(labels.get(st, f"Voxtype: {st}").split(" — ")[0])
+        self.pill.set_state(st)
+
+    def _on_activated(self, reason):
+        if reason == QSystemTrayIcon.ActivationReason.Trigger:
+            self.toggle_recording()
+
+    def toggle_recording(self):
+        self._run(["/usr/bin/voxtype", "record", "toggle"])
+
+    @staticmethod
+    def _run(cmd: list[str]):
+        subprocess.Popen(
+            cmd,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+            start_new_session=True,
+        )
+
+
+def main():
+    signal.signal(signal.SIGINT, signal.SIG_DFL)
+    app = QApplication(sys.argv)
+    app.setApplicationName("voxtype-midnight-tray")
+    app.setDesktopFileName("voxtype-midnight-tray")
+    app.setQuitOnLastWindowClosed(False)
+
+    preview = None
+    if "--preview-recording" in sys.argv:
+        preview = "recording"
+    elif "--preview-transcribing" in sys.argv:
+        preview = "transcribing"
+
+    _tray = VoxtypeMidnightTray(app, preview_state=preview)
+    sys.exit(app.exec())
+
+
+if __name__ == "__main__":
+    main()

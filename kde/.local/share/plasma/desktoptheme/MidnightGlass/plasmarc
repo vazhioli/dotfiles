@@ -1,0 +1,11 @@
+[ContrastEffect]
+enabled=true
+contrast=0.25
+intensity=0.45
+saturation=1.35
+
+[AdaptiveTransparency]
+enabled=true
+
+[Settings]
+fallbackTheme=default

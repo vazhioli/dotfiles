@@ -1,0 +1,27 @@
+{
+    "KPlugin": {
+        "Authors": [
+            {
+                "Name": "Antigravity Design"
+            }
+        ],
+        "Category": "Plasma Theme",
+        "Description": "Frosted translucent Midnight Glass (Catppuccin Mocha) Plasma theme with native Plasma 6 geometry",
+        "EnabledByDefault": true,
+        "Id": "MidnightGlass",
+        "License": "LGPL-2.0-or-later",
+        "Name": "Midnight Glass",
+        "Version": "1.0.0"
+    },
+    "X-Plasma-API": "5.0",
+    "ContrastEffect": {
+        "contrast": 0.25,
+        "enabled": true,
+        "intensity": 0.45,
+        "saturation": 1.35
+    },
+    "AdaptiveTransparency": {
+        "enabled": true
+    },
+    "FallbackTheme": "default"
+}

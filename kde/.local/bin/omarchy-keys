@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# Midnight Glass — Omarchy-Style KDE Keybindings Cheatsheet (Meta + K)
+clear
+cat <<'EOF'
+
+  ╭─────────────────────────────────────────────────────────────────────╮
+  │    MIDNIGHT GLASS · OMARCHY KEYBINDINGS           Press q / Esc   │
+  ╰─────────────────────────────────────────────────────────────────────╯
+
+  APPS & LAUNCHERS
+    Meta + Space          Vicinae Launcher (Apps, Clipboard, Files, Calc)
+    Meta + Enter          Terminal (Konsole)
+    Meta + Shift + Enter  Browser (Google Chrome)
+    Meta + Shift + B      Browser (Google Chrome)
+    Meta + Shift + F      File Manager (Dolphin)
+    Meta + Shift + C      Code Editor (VS Code)
+    Meta + Shift + T      System Monitor (Plasma System Monitor)
+
+  WINDOW MANAGEMENT
+    Meta + W              Close active window
+    Meta + F              Toggle Fullscreen
+    Meta + M              Toggle Maximize
+    Meta + Left/Right     Quick Tile Left / Right
+    Meta + Up/Down        Quick Tile Top / Bottom
+    Meta + T              Custom Tile Layout Editor
+    Meta + Alt + Arrows   Switch focus Left / Right / Up / Down
+    Meta + O / Meta + Tab Workspace Overview
+
+  WORKSPACES (1: Main · 2: Code · 3: Web · 4: Media · 5: Extra)
+    Meta + 1..5           Switch to Workspace 1..5
+    Meta + Shift + 1..5   Move active window to Workspace 1..5
+    Meta + Ctrl + ←/→     Previous / Next Workspace
+
+  SYSTEM & UTILITIES
+    Meta + Shift + D      Voice Dictation Toggle (Voxtype — also Meta+Ctrl+Space)
+    Meta + V              Clipboard History at cursor
+    Print / Meta+Shift+S  Region Screenshot (auto-copies to clipboard)
+    Meta + L              Lock Screen
+    Meta + K              Show this Keybindings Cheatsheet
+
+EOF
+read -n 1 -s -r

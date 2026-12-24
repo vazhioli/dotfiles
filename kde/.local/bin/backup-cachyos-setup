@@ -1,0 +1,105 @@
+#!/usr/bin/env bash
+# Weekly backup of CachyOS KDE Midnight Glass setup, dotfiles, themes, and package manifests.
+set -euo pipefail
+
+BACKUP_ROOT="$HOME/Backup/cachyos-setup"
+LATEST="$BACKUP_ROOT/latest"
+ARCHIVES="$BACKUP_ROOT/archives"
+MAX_ARCHIVES=8
+STAMP="$(date +%Y%m%d-%H%M%S)"
+
+mkdir -p "$BACKUP_ROOT" "$ARCHIVES"
+chmod 700 "$BACKUP_ROOT"
+
+# Build fresh staging directory then atomically swap into latest/
+STAGE="$BACKUP_ROOT/.stage-$STAMP"
+rm -rf "$STAGE"
+mkdir -p "$STAGE/manifests" "$STAGE/dotfiles/home" "$STAGE/dotfiles/config" "$STAGE/dotfiles/local-bin" \
+         "$STAGE/dotfiles/applications" "$STAGE/dotfiles/dbeaver" "$STAGE/themes-and-assets"
+
+echo "[backup] Capturing package, extension, and service manifests..."
+pacman -Qqen > "$STAGE/manifests/pacman-explicit-repo.txt" 2>/dev/null || true
+pacman -Qqem > "$STAGE/manifests/pacman-aur.txt" 2>/dev/null || true
+command -v code >/dev/null 2>&1 && code --list-extensions > "$STAGE/manifests/vscode-extensions.txt" 2>/dev/null || true
+command -v flatpak >/dev/null 2>&1 && flatpak list --app --columns=application > "$STAGE/manifests/flatpak.txt" 2>/dev/null || true
+systemctl --user list-unit-files --state=enabled --no-legend --no-pager > "$STAGE/manifests/systemd-user-enabled.txt" 2>/dev/null || true
+
+{
+  echo "Backup Date: $(date -Is)"
+  echo "Hostname:    $(hostname)"
+  echo "Kernel:      $(uname -r)"
+  echo "Plasma:      $(plasmashell --version 2>/dev/null || echo unknown)"
+  echo "KWin:        $(kwin_wayland --version 2>/dev/null || echo unknown)"
+} > "$STAGE/manifests/system-info.txt"
+
+copy_if_exists() {
+  local src="$1" dst="$2"
+  if [ -e "$src" ]; then
+    mkdir -p "$(dirname "$dst")"
+    cp -a "$src" "$dst"
+  fi
+}
+
+echo "[backup] Capturing shell & home dotfiles..."
+for f in .zshrc .p10k.zsh .gitconfig; do
+  copy_if_exists "$HOME/$f" "$STAGE/dotfiles/home/$f"
+done
+
+echo "[backup] Capturing KDE, KWin, CLI, and app configs (~/.config)..."
+CONFIG_FILES=(
+  kdeglobals kwinrc kwinrulesrc plasmarc plasmashellrc plasma-org.kde.plasma.desktop-appletsrc
+  kglobalshortcutsrc krunnerrc kscreenlockerrc kcminputrc breezerc konsolerc
+  dolphinrc katerc kwriterc gwenviewrc spectaclerc kcmfonts
+  chrome-flags.conf code-flags.conf
+  gtk-3.0/settings.ini gtk-4.0/settings.ini
+  Code/User/settings.json
+)
+for f in "${CONFIG_FILES[@]}"; do
+  copy_if_exists "$HOME/.config/$f" "$STAGE/dotfiles/config/$f"
+done
+
+CONFIG_DIRS=(
+  zsh fastfetch btop bat lazygit yazi micro vicinae inputactions voxtype zed haruna systemd/user
+)
+for d in "${CONFIG_DIRS[@]}"; do
+  copy_if_exists "$HOME/.config/$d" "$STAGE/dotfiles/config/$d"
+done
+
+# DBeaver Eclipse settings
+DBEAVER_SETTINGS="$HOME/.local/share/DBeaverData/workspace6/.metadata/.plugins/org.eclipse.core.runtime/.settings"
+if [ -d "$DBEAVER_SETTINGS" ]; then
+  cp -a "$DBEAVER_SETTINGS/." "$STAGE/dotfiles/dbeaver/"
+fi
+
+# Custom user scripts & desktop files
+for bin in omarchy-keys omarchy-shortcut-daemon backup-cachyos-setup; do
+  copy_if_exists "$HOME/.local/bin/$bin" "$STAGE/dotfiles/local-bin/$bin"
+done
+copy_if_exists "$HOME/.local/share/applications/vicinae.desktop" "$STAGE/dotfiles/applications/vicinae.desktop"
+
+echo "[backup] Capturing custom themes, wallpapers, and plugins..."
+copy_if_exists "$HOME/.local/share/color-schemes" "$STAGE/themes-and-assets/color-schemes"
+copy_if_exists "$HOME/.local/share/plasma/desktoptheme/MidnightGlass" "$STAGE/themes-and-assets/plasma-desktoptheme-MidnightGlass"
+copy_if_exists "$HOME/.local/share/konsole" "$STAGE/themes-and-assets/konsole"
+copy_if_exists "$HOME/.local/share/org.kde.syntax-highlighting" "$STAGE/themes-and-assets/syntax-highlighting"
+copy_if_exists "$HOME/.local/share/icons/midnight-launcher.svg" "$STAGE/themes-and-assets/midnight-launcher.svg"
+copy_if_exists "$HOME/.local/share/vicinae/themes" "$STAGE/themes-and-assets/vicinae-themes"
+copy_if_exists "$HOME/.gemini/config/plugins/midnight-glass-mocha" "$STAGE/themes-and-assets/antigravity-midnight-glass-mocha"
+copy_if_exists "$HOME/Pictures/Wallpapers/MidnightGlass" "$STAGE/themes-and-assets/wallpapers-MidnightGlass"
+
+# Atomically update latest/
+rm -rf "$LATEST"
+mv "$STAGE" "$LATEST"
+chmod -R go-rwx "$LATEST"
+
+# Create compressed weekly snapshot archive
+ARCHIVE_FILE="$ARCHIVES/cachyos-setup-$STAMP.tar.zst"
+tar --zstd -cf "$ARCHIVE_FILE" -C "$BACKUP_ROOT" latest restore.sh README.md
+chmod 600 "$ARCHIVE_FILE"
+
+# Prune older archives (keep newest $MAX_ARCHIVES)
+ls -1t "$ARCHIVES"/cachyos-setup-*.tar.zst 2>/dev/null | tail -n +$((MAX_ARCHIVES + 1)) | xargs -r rm -f
+
+echo "[backup] Completed successfully!"
+echo "  Latest:  $LATEST"
+echo "  Archive: $ARCHIVE_FILE ($(du -h "$ARCHIVE_FILE" | cut -f1))"

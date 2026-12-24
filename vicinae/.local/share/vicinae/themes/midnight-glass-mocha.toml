@@ -1,0 +1,43 @@
+# Midnight Glass Mocha — Catppuccin Mocha with Lavender accent for Vicinae
+
+[meta]
+version = 1
+name = "Midnight Glass Mocha"
+description = "Catppuccin Mocha with luminous Lavender accent for Midnight Glass."
+variant = "dark"
+
+[colors.core]
+background = "#1E1E2E"
+foreground = "#CDD6F4"
+secondary_background = "#181825"
+border = "#45475A"
+accent = "#B4BEFE"
+
+[colors.accents]
+blue = "#89B4FA"
+green = "#A6E3A1"
+magenta = "#F5C2E7"
+orange = "#FAB387"
+purple = "#CBA6F7"
+red = "#F38BA8"
+yellow = "#F9E2AF"
+cyan = "#94E2D5"
+
+[colors.syntax]
+keyword = "colors.accents.purple"
+control_flow = "colors.accents.purple"
+function = "colors.accents.blue"
+type = "colors.accents.yellow"
+constant = "colors.accents.orange"
+attribute = "colors.accents.cyan"
+preprocessor = "colors.accents.magenta"
+special = "colors.accents.magenta"
+heading = "colors.accents.blue"
+emphasis = "colors.accents.magenta"
+
+[colors.list.item.selection]
+background = "#313244"
+secondary_background = "#383A4A"
+
+[colors.grid.item]
+background = "#313244"

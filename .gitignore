@@ -1,8 +1,11 @@
 # Local secrets, tokens, work configs, and private keys — NEVER commit!
 zsh/.config/zsh/local.zsh
 zsh/.config/zsh/work.zsh
-**/*.local
+**/local.zsh
+**/work.zsh
 **/*.local.zsh
+**/*.local.json
+**/*.local.toml
 **/*.secret*
 **/*_key
 **/*.pem

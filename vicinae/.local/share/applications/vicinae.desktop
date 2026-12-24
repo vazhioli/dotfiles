@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Vicinae
+Comment=A focused, fast Raycast-style launcher for Linux
+Exec=/home/pradeep/.local/bin/vicinae toggle
+Icon=system-search
+Terminal=false
+Categories=Utility;
+StartupNotify=false
