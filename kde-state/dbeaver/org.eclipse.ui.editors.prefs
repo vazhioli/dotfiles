@@ -1,6 +1,3 @@
-SQLEditor.extraPanels.ratio=584-415
-SQLEditor.resultSet.ratio=500-500
-eclipse.preferences.version=1
 AbstractTextEditor.Color.Background=30,30,46
 AbstractTextEditor.Color.Background.SystemDefault=false
 AbstractTextEditor.Color.Foreground=205,214,244
@@ -9,5 +6,8 @@ AbstractTextEditor.Color.SelectionBackground=69,71,90
 AbstractTextEditor.Color.SelectionBackground.SystemDefault=false
 AbstractTextEditor.Color.SelectionForeground=205,214,244
 AbstractTextEditor.Color.SelectionForeground.SystemDefault=false
+SQLEditor.extraPanels.ratio=584-415
+SQLEditor.resultSet.ratio=500-500
 currentLineColor=42,43,61
+eclipse.preferences.version=1
 lineNumberColor=108,112,134

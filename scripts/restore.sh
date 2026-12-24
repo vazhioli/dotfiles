@@ -171,7 +171,7 @@ if [ -n "${WAYLAND_DISPLAY:-}${DISPLAY:-}" ]; then
   plasma-apply-colorscheme MidnightGlassMocha 2>/dev/null || true
   plasma-apply-desktoptheme MidnightGlass 2>/dev/null || true
   plasma-apply-cursortheme catppuccin-mocha-lavender-cursors --size 24 2>/dev/null || true
-  plasma-apply-wallpaperimage "$HOME/Pictures/Wallpapers/MidnightGlass/MidnightSilkGlass.jpg" 2>/dev/null || true
+  plasma-apply-wallpaperimage "$HOME/Pictures/Wallpapers/MidnightGlass/CosmicObsidianFjord.jpg" 2>/dev/null || true
   qdbus6 org.kde.KWin /KWin reconfigure 2>/dev/null || true
   systemctl --user restart plasma-plasmashell.service 2>/dev/null || true
 fi

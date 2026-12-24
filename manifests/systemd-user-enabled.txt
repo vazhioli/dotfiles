@@ -9,5 +9,7 @@ gnome-keyring-daemon.socket enabled enabled
 p11-kit-server.socket       enabled enabled
 pipewire-pulse.socket       enabled enabled
 pipewire.socket             enabled enabled
+systemd-ptybrokerd.socket   enabled enabled
+systemd-storage-fs.socket   enabled enabled
 arch-update.timer           enabled enabled
 cachyos-setup-backup.timer  enabled enabled
