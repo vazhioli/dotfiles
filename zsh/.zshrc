@@ -19,5 +19,10 @@ export NODE_OPTIONS="--max_old_space_size=8192"
 [[ -f "$HOME/.config/zsh/midnight-glass.zsh" ]] && source "$HOME/.config/zsh/midnight-glass.zsh"
 
 # Machine-local secrets, tokens, and work configs (untracked, chmod 600)
-[[ -r "$HOME/.config/zsh/local.zsh" ]] && source "$HOME/.config/zsh/local.zsh"
-[[ -r "$HOME/.config/zsh/work.zsh" ]] && source "$HOME/.config/zsh/work.zsh"
+if [[ -r "$HOME/.config/zsh/local.zsh" ]]; then
+  source "$HOME/.config/zsh/local.zsh"
+fi
+if [[ -r "$HOME/.config/zsh/work.zsh" ]]; then
+  source "$HOME/.config/zsh/work.zsh"
+fi
+true
