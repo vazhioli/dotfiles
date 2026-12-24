@@ -1,3 +1,5 @@
 google-chrome
 inputactions-kwin
 visual-studio-code-bin
+voxtype-bin
+voxtype-tray

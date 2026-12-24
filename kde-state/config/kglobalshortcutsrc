@@ -253,6 +253,7 @@ launch-cheatsheet=Meta+K,none,Omarchy Keybindings Cheatsheet
 launch-code=Meta+Shift+C,none,Launch Code Editor (VS Code)
 launch-files=Meta+Shift+F,none,Launch File Manager (Dolphin)
 launch-monitor=Meta+Shift+T,none,Launch System Monitor
+toggle-dictation=Meta+Shift+D\tMeta+Ctrl+Space,none,Voice Dictation (Voxtype)
 toggle-vicinae=Alt+Space\tMeta+Space,none,Vicinae Launcher
 
 [org_kde_powerdevil]

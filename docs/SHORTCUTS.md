@@ -30,6 +30,7 @@ Press **`Meta + K`** anytime on your desktop to pop up a live terminal cheatshee
 
 | Shortcut | Action |
 |---|---|
+| `Meta + Shift + D` / `Meta + Ctrl + Space` | **Voice Dictation** toggle (**Voxtype** Parakeet v3; also left-click mic icon in top-bar tray) |
 | `Meta + V` / `Meta + Ctrl + V` | Clipboard History at cursor |
 | `Print` / `Meta + Shift + S` | Region Screenshot (Spectacle → auto-copies to clipboard) |
 | `Meta + L` | Lock Screen |

@@ -10,7 +10,6 @@ ShowMenuBarByDefault=false
 
 [MainWindow]
 MenuBar=Disabled
-ToolBarsMovable=Disabled
 
 [MainWindow][Toolbar mainToolBar]
 Hidden=true

@@ -224,5 +224,6 @@ xf86-video-amdgpu
 xfsprogs
 xl2tpd
 xsettingsd
+ydotool
 zed
 zen-browser-bin

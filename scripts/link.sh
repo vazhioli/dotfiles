@@ -7,7 +7,7 @@
 set -euo pipefail
 
 REPO_ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-DEFAULT_PACKAGES=(zsh git cli editors vicinae inputactions kde)
+DEFAULT_PACKAGES=(zsh git cli editors vicinae inputactions voxtype kde)
 
 if [ "$#" -gt 0 ]; then
   PACKAGES=("$@")

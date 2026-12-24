@@ -1,0 +1,42 @@
+# Voxtype 1.4 Configuration — Midnight Glass (CachyOS KDE Plasma 6 Wayland)
+
+engine = "parakeet"
+state_file = "auto"
+
+[hotkey]
+# Managed via KDE Wayland global shortcuts (Meta+Shift+D / Meta+Ctrl+Space -> `voxtype record toggle`)
+# and left-click on the top-bar voxtype-tray system tray icon.
+enabled = false
+
+[parakeet]
+model = "parakeet-tdt-0.6b-v3-Q8_0.gguf"
+
+[whisper]
+model = "base.en"
+language = "en"
+
+[audio]
+device = "default"
+sample_rate = 16000
+max_duration_secs = 90
+
+[output]
+# Types directly via ydotool (works in Konsole, VS Code, Chrome, Antigravity)
+# and automatically falls back to wl-copy clipboard if ydotool isn't ready yet.
+mode = "type"
+fallback_to_clipboard = true
+
+[output.notification]
+on_recording_start = true
+on_recording_stop = false
+on_transcription = true
+on_no_speech = true
+show_edits = true
+
+[osd]
+# Disabled to avoid missing Quickshell/gtk4-layer-shell warnings; tray + KDE notifications provide clean feedback.
+enabled = false
+
+[tray]
+# Disabled because `voxtype-tray` (PyQt6) provides the system tray icon + Settings GUI with left-click toggle.
+enabled = false
