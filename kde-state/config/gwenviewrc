@@ -6,11 +6,29 @@ ViewBackgroundValue=24
 AlphaBackgroundColor=#181825
 AlphaBackgroundMode=AlphaBackgroundSolid
 
-[$e]=$HOME/Backup/Home/docker-data.png
-Name1[$e]=docker-data.png
+[$e]=$HOME/Pictures/screenshot-2026-09-21_18-53-08.png
+File10[$e]=$HOME/Pictures/screenshot-2026-09-21_20-13-15.png
+File2[$e]=$HOME/Pictures/screenshot-2026-09-21_18-54-00.png
+File3[$e]=$HOME/Pictures/screenshot-2026-09-21_19-58-55.png
+File4[$e]=$HOME/Pictures/screenshot-2026-09-21_20-03-14.png
+File5[$e]=$HOME/Pictures/screenshot-2026-09-21_20-05-33.png
+File6[$e]=$HOME/Pictures/screenshot-2026-09-21_20-07-39.png
+File7[$e]=$HOME/Pictures/screenshot-2026-09-21_20-10-04.png
+File8[$e]=$HOME/Pictures/screenshot-2026-09-21_20-11-09.png
+File9[$e]=$HOME/Pictures/screenshot-2026-09-21_20-12-34.png
+Name1[$e]=screenshot-2026-09-21_18-53-08.png
+Name10[$e]=screenshot-2026-09-21_20-13-15.png
+Name2[$e]=screenshot-2026-09-21_18-54-00.png
+Name3[$e]=screenshot-2026-09-21_19-58-55.png
+Name4[$e]=screenshot-2026-09-21_20-03-14.png
+Name5[$e]=screenshot-2026-09-21_20-05-33.png
+Name6[$e]=screenshot-2026-09-21_20-07-39.png
+Name7[$e]=screenshot-2026-09-21_20-10-04.png
+Name8[$e]=screenshot-2026-09-21_20-11-09.png
+Name9[$e]=screenshot-2026-09-21_20-12-34.png
 
 [SideBar]
-InformationSplitterSizes=0,0
+InformationSplitterSizes=211,244
 
 [ThumbnailView]
 ThumbnailSize=144

@@ -1,3 +1,7 @@
+[Compositing]
+AllowTearing=true
+LatencyPolicy=Low
+
 [Desktops]
 Id_1=a558bb19-a660-4e08-9858-6b8bcb686a1c
 Id_2=7367d1a2-721c-4282-b906-8cea8559b3fd

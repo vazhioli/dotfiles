@@ -26,6 +26,8 @@ cachy-update
 cachyos-drm-awaiter
 cachyos-emerald-kde-theme-git
 cachyos-fish-config
+cachyos-gaming-applications
+cachyos-gaming-meta
 cachyos-hello
 cachyos-hooks
 cachyos-kde-settings

@@ -149,6 +149,10 @@ plugin=org.kde.plasma.brightness
 immutability=1
 plugin=org.kde.plasma.bluetooth
 
+[Containments][100][Applets][106][Applets][128]
+immutability=1
+plugin=org.kde.plasma.mediacontroller
+
 [Containments][100][Applets][106][General]
 extraItems=org.kde.kdeconnect,org.kde.plasma.bluetooth,org.kde.plasma.cameraindicator,org.kde.plasma.clipboard,org.kde.plasma.devicenotifier,org.kde.plasma.manage-inputmethod,org.kde.plasma.mediacontroller,org.kde.plasma.notifications,org.kde.plasma.keyboardindicator,org.kde.plasma.weather,org.kde.kscreen,org.kde.plasma.battery,org.kde.plasma.brightness,org.kde.plasma.dwellclicker,org.kde.plasma.keyboardlayout,org.kde.plasma.networkmanagement,org.kde.plasma.volume
 iconSpacing=1
@@ -197,7 +201,7 @@ groupedTaskVisualization=2
 iconSpacing=1
 indicateAudioStreams=true
 interactiveMute=true
-launchers=preferred://browser,preferred://filemanager,applications:org.kde.konsole.desktop,applications:com.microsoft.VSCode.desktop,file:///opt/Antigravity/antigravity-app,applications:systemsettings.desktop
+launchers=preferred://browser,preferred://filemanager,applications:org.kde.konsole.desktop,applications:com.microsoft.VSCode.desktop,applications:steam.desktop,applications:systemsettings.desktop
 maxStripes=1
 showOnlyCurrentDesktop=false
 
@@ -221,6 +225,7 @@ Image=file:///home/pradeep/Pictures/Wallpapers/MidnightGlass/ObsidianEclipseNebu
 
 [Containments][74][Wallpaper][org.kde.slideshow][General]
 FillMode=2
+Image=file:///home/pradeep/dotfiles/kde/Pictures/Wallpapers/MidnightGlass/ObsidianEclipseNebula.jpg
 SlideInterval=1800
 SlidePaths=/home/pradeep/Pictures/Wallpapers/MidnightGlass/Active
 SlideshowMode=0
@@ -228,3 +233,4 @@ UncheckedSlides=
 
 [ScreenMapping]
 itemsOnDisabledScreens=
+screenMapping=
